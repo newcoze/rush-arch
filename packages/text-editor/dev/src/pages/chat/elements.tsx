@@ -118,7 +118,6 @@ function LineMdUploadingLoop(props: SVGProps<SVGSVGElement>) {
 function UploadFile({ filename, array }: { filename: string; array: any[] }) {
   const uploading = useContext(UploadingContext)
   const editor = useEditor<EditorAPI | null>();
-  console.log('array', array)
 
   useEffect(() => {
     if (uploading === false) {
