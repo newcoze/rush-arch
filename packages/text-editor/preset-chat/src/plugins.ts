@@ -49,10 +49,21 @@ function insertElement({ view }: { view: EditorView }) {
 
 // 如果用了 drawSelection 且 widget 内的 React 组件宽度发生变化，光标位置会异常
 // 原因：drawSelection 感知不到 react 组件渲染导致的光标位置变化，需手动通知
+// 通过 requestAnimationFrame 延迟并合并调度，避免在 CodeMirror 更新过程中重入 dispatch
 function refreshDrawSelection({ view }: { view: EditorView }) {
+  let rafId: number | null = null;
   return () => {
-    view.dispatch({
-      selection: view.state.selection,
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+    }
+    rafId = requestAnimationFrame(() => {
+      rafId = null;
+      if (!view.dom.isConnected) {
+        return;
+      }
+      view.dispatch({
+        selection: view.state.selection,
+      });
     });
   };
 }

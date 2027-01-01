@@ -124,7 +124,7 @@ function UploadFile({ filename, array }: { filename: string; array: any[] }) {
     if (uploading === false) {
       editor?.refreshDrawSelection();
     }
-  }, [uploading])
+  }, [uploading, editor])
 
   return <span
     className="inline-block items-center border border-solid border-gray-200 rounded-[3px] px-[5px] py-0 mx-[3px] select-none text-xs"
